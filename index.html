@@ -1,1361 +1,1036 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KUALISM #13 X Campus Expo - RSVP & Scan Gate</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        jungle: {
-                            50: '#F1F8E9',
-                            100: '#DCEDC8',
-                            600: '#2E7D32',
-                            700: '#256628',
-                            800: '#1B5E20',
-                            900: '#123F16',
-                        },
-                        wood: {
-                            50: '#EFEBE9',
-                            100: '#D7CCC8',
-                            600: '#6D4C41',
-                            700: '#5D4037',
-                            800: '#4E342E',
-                            900: '#3E2723',
-                        },
-                        gold: {
-                            400: '#FFCA28',
-                            500: '#FBC02D',
-                            600: '#F9A825',
-                            700: '#F57F17',
-                        },
-                        hibiscus: {
-                            500: '#E53935',
-                            600: '#D32F2F',
-                        },
-                        cream: '#FFFDF7'
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- QRCode.js Generator -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- HTML5 QR Code Scanner -->
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUALISM #13 X Campus Expo SMAN 2 Purwokerto 2027 — RSVP & Scan Gate</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- HTML5 QR Code Scanner -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #FFFDF7;
-            color: #3E2723;
-            background-image:
-                radial-gradient(circle at 0% 0%, rgba(46, 125, 50, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 100% 100%, rgba(251, 192, 45, 0.12) 0%, transparent 45%);
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jungle: {
+              50: '#f2f9f1',
+              100: '#e0f2dc',
+              200: '#c2e5bc',
+              500: '#3f8f47',
+              600: '#2d7236',
+              700: '#23592a',
+              800: '#1b4421',
+              900: '#122f17',
+            },
+            wood: {
+              50: '#fdf8f3',
+              100: '#f7eadc',
+              200: '#ecd1b5',
+              500: '#8b5a2b',
+              600: '#6e4520',
+              700: '#533317',
+              800: '#3b2410',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            hibiscus: {
+              500: '#e14938',
+              600: '#c53626',
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
         }
-        /* Custom styling for scanner video */
-        #reader {
-            border: none !important;
-        }
-        #reader video {
-            border-radius: 0.875rem;
-            object-fit: cover;
-            width: 100% !important;
-        }
-        #reader__scan_region {
-            border-radius: 0.875rem;
-            overflow: hidden;
-        }
-        .wood-border {
-            border: 2px solid #D7CCC8;
-        }
-        .badge-kualism {
-            background: linear-gradient(135deg, #3E2723 0%, #5D4037 100%);
-            box-shadow: 0 4px 12px rgba(62, 39, 35, 0.25);
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fdfbf7;
+      background-image: radial-gradient(rgba(63, 143, 71, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      text-shadow: 0 2px 0 rgba(59, 36, 16, 0.25);
+    }
+    #reader video {
+      border-radius: 1rem;
+      object-fit: cover;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-gold-500 selection:text-wood-900">
+<body class="text-wood-800 font-sans min-h-screen flex flex-col">
 
-    <!-- ==================== HEADER UTAMA ==================== -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-wood-100 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
-                <!-- Emblem KUALISM #13 -->
-                <a href="#rsvp" onclick="navigateTo('rsvp')" class="flex items-center gap-3 group">
-                    <div class="relative w-12 h-12 rounded-2xl badge-kualism flex items-center justify-center border-2 border-gold-500 shrink-0 transition-transform group-hover:scale-105">
-                        <i class="fa-solid fa-leaf text-jungle-100 text-lg -rotate-12"></i>
-                        <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-hibiscus-500 text-white text-[9px] font-black flex items-center justify-center shadow border border-white">#13</span>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-lg sm:text-xl font-black tracking-tight text-wood-900 leading-none">
-                                KUALISM <span class="text-gold-600 drop-shadow-sm">#13</span>
-                            </h1>
-                            <span id="conn-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-jungle-50 text-jungle-800 border border-jungle-100">
-                                <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse"></span>
-                                <span id="conn-text">Menghubungkan...</span>
-                            </span>
-                        </div>
-                        <p class="text-[11px] sm:text-xs font-semibold text-jungle-700 mt-0.5">
-                            X Campus Expo SMA Negeri 2 Purwokerto 2027
-                        </p>
-                    </div>
-                </a>
-
-                <!-- Navigasi 2 Halaman -->
-                <nav class="flex bg-wood-50 p-1 rounded-xl border border-wood-100 self-start sm:self-auto w-full sm:w-auto">
-                    <button id="nav-rsvp" onclick="navigateTo('rsvp')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-jungle-600 text-white shadow">
-                        <i class="fa-solid fa-ticket"></i>
-                        <span>Form RSVP Tamu</span>
-                    </button>
-                    <button id="nav-panitia" onclick="navigateTo('panitia')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-wood-700 hover:bg-white">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Portal Panitia</span>
-                    </button>
-                </nav>
-            </div>
+  <!-- TOP NAVBAR -->
+  <header class="bg-jungle-800 text-white shadow-lg sticky top-0 z-40 border-b-4 border-gold-400">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 to-gold-500 text-wood-800 flex items-center justify-center font-display font-bold text-lg shadow border-2 border-wood-600">
+          K13
         </div>
-    </header>
-
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-        <!-- ========================================================= -->
-        <!-- HALAMAN 1: FORM RSVP TAMU UNDANGAN (#rsvp)                -->
-        <!-- ========================================================= -->
-        <section id="page-rsvp" class="space-y-6">
-            <!-- Hero Banner Tropis -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-jungle-800 via-jungle-600 to-wood-700 text-white p-6 sm:p-8 shadow-xl border-2 border-gold-500/40">
-                <div class="absolute -right-6 -bottom-6 opacity-15 text-[140px] leading-none pointer-events-none">
-                    <i class="fa-solid fa-leaf"></i>
-                </div>
-                <div class="relative z-10 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 text-wood-900 text-[11px] font-extrabold uppercase tracking-wider mb-3 shadow">
-                        <i class="fa-solid fa-spa text-hibiscus-500"></i>
-                        Konfirmasi Kehadiran Resmi
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
-                        Selamat Datang di <span class="text-gold-400">KUALISM #13</span>
-                    </h2>
-                    <p class="text-jungle-50 text-sm sm:text-base mt-2 leading-relaxed">
-                        Silakan isi data instansi dan daftar nama perwakilan yang akan hadir pada <strong>Campus Expo SMA Negeri 2 Purwokerto 2027</strong> untuk mendapatkan E-Ticket QR Gate.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Form Card RSVP -->
-            <div id="rsvp-form-card" class="max-w-2xl mx-auto bg-white rounded-3xl wood-border shadow-xl p-5 sm:p-8">
-                <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-6">
-                    <!-- Input Instansi -->
-                    <div>
-                        <label for="rsvp-instansi" class="block text-xs font-extrabold text-wood-800 uppercase tracking-wider mb-2">
-                            Instansi / Kampus / Asal <span class="text-hibiscus-500">*</span>
-                        </label>
-                        <div class="relative">
-                            <i class="fa-solid fa-building-columns absolute left-4 top-1/2 -translate-y-1/2 text-jungle-600"></i>
-                            <input type="text" id="rsvp-instansi" required
-                                placeholder="Contoh: Universitas Gadjah Mada / BEM KM UNSOED / Alumni 2022"
-                                class="w-full pl-11 pr-4 py-3 rounded-xl bg-cream border-2 border-wood-100 text-wood-900 font-medium text-sm focus:outline-none focus:border-jungle-600 transition-colors">
-                        </div>
-                    </div>
-
-                    <!-- Daftar Nama Dinamis -->
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <label class="block text-xs font-extrabold text-wood-800 uppercase tracking-wider">
-                                Daftar Nama Tamu <span class="text-hibiscus-500">*</span>
-                            </label>
-                            <span id="rsvp-name-count-badge" class="text-[11px] font-bold bg-jungle-50 text-jungle-800 px-2.5 py-0.5 rounded-full border border-jungle-100">
-                                1 Orang
-                            </span>
-                        </div>
-                        <p class="text-xs text-wood-600 mb-3">1 instansi dapat mendaftarkan lebih dari 1 orang sekaligus.</p>
-
-                        <div id="rsvp-names-container" class="space-y-2.5">
-                            <!-- Baris nama awal -->
-                            <div class="rsvp-name-row flex items-center gap-2">
-                                <div class="relative flex-1">
-                                    <span class="row-num absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gold-700">1.</span>
-                                    <input type="text" required placeholder="Nama lengkap tamu..."
-                                        class="rsvp-name-input w-full pl-9 pr-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 text-wood-900 font-medium text-sm focus:outline-none focus:border-jungle-600 transition-colors">
-                                </div>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="addRSVPNameField()"
-                            class="mt-3 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-jungle-50 hover:bg-jungle-100 text-jungle-800 border-2 border-dashed border-jungle-600/40 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>Tambah Nama</span>
-                        </button>
-                    </div>
-
-                    <!-- Tombol Submit -->
-                    <div class="pt-2">
-                        <button type="submit" id="btn-submit-rsvp"
-                            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-jungle-600 to-jungle-800 hover:from-jungle-700 hover:to-jungle-900 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-jungle-800/25 border-b-4 border-wood-900 active:translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-qrcode text-gold-400"></i>
-                            <span>Daftar & Buat E-Ticket QR</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- E-Ticket Result Card (tampil setelah submit) -->
-            <div id="rsvp-ticket-card" class="hidden max-w-md mx-auto">
-                <div class="bg-white rounded-3xl shadow-2xl border-2 border-gold-500 overflow-hidden">
-                    <!-- Header Tiket -->
-                    <div class="bg-gradient-to-r from-wood-900 via-wood-800 to-jungle-800 text-white p-5 text-center relative">
-                        <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-gold-500 text-wood-900 text-[10px] font-black uppercase tracking-widest mb-2">
-                            <i class="fa-solid fa-circle-check text-jungle-800"></i> E-Ticket Terkonfirmasi
-                        </span>
-                        <h3 class="text-xl font-black tracking-tight">KUALISM <span class="text-gold-400">#13</span></h3>
-                        <p class="text-xs text-jungle-100 font-medium">X Campus Expo SMA Negeri 2 Purwokerto 2027</p>
-                    </div>
-
-                    <!-- Isi Tiket -->
-                    <div class="p-6 text-center bg-cream">
-                        <div class="inline-block p-3 bg-white rounded-2xl border-2 border-wood-100 shadow-inner mb-4">
-                            <div id="rsvp-qrcode-render" class="flex items-center justify-center min-w-[180px] min-h-[180px]"></div>
-                        </div>
-
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-wood-600">Kode Tiket</p>
-                        <p id="ticket-code-display" class="text-2xl font-black font-mono text-jungle-800 tracking-wider bg-jungle-50 inline-block px-4 py-1 rounded-xl border border-jungle-100 mt-1">
-                            KLS13-XXXX
-                        </p>
-
-                        <div class="mt-5 text-left bg-white rounded-2xl p-4 border border-wood-100 space-y-3">
-                            <div>
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-wood-600">Instansi / Asal</p>
-                                <p id="ticket-instansi-display" class="font-extrabold text-wood-900 text-sm sm:text-base">-</p>
-                            </div>
-                            <div class="border-t border-dashed border-wood-100 pt-2.5">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <p class="text-[10px] font-bold uppercase tracking-wider text-wood-600">Daftar Nama Tamu</p>
-                                    <span id="ticket-quota-display" class="text-[11px] font-extrabold bg-gold-500/20 text-wood-900 px-2 py-0.5 rounded-md border border-gold-500/40">0 Orang</span>
-                                </div>
-                                <ul id="ticket-names-display" class="space-y-1 text-xs sm:text-sm font-semibold text-jungle-900 list-disc list-inside"></ul>
-                            </div>
-                        </div>
-
-                        <p class="text-[11px] text-wood-600 mt-4">
-                            Tunjukkan QR Code ini kepada panitia di meja <strong>Scan Gate</strong> saat hari acara.
-                        </p>
-
-                        <!-- Action Buttons -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5">
-                            <button onclick="downloadETicketPNG(currentCreatedTicket)"
-                                class="py-3 px-4 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white text-xs font-extrabold shadow-md transition-colors flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-download"></i>
-                                <span>Download E-Ticket (PNG)</span>
-                            </button>
-                            <button onclick="resetRSVPForm()"
-                                class="py-3 px-4 rounded-xl bg-wood-100 hover:bg-wood-600 hover:text-white text-wood-900 text-xs font-extrabold transition-colors flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-rotate-right"></i>
-                                <span>Buat RSVP Baru</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- HALAMAN 2: PORTAL PANITIA & SCAN GATE (#panitia)          -->
-        <!-- ========================================================= -->
-        <section id="page-panitia" class="hidden space-y-6">
-
-            <!-- Gate Login PIN -->
-            <div id="panitia-login-box" class="max-w-sm mx-auto bg-white rounded-3xl wood-border shadow-xl p-6 sm:p-8 text-center mt-6">
-                <div class="w-16 h-16 rounded-2xl badge-kualism mx-auto flex items-center justify-center text-gold-400 text-2xl mb-4 border-2 border-gold-500">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h2 class="text-xl font-black text-wood-900">Portal Panitia</h2>
-                <p class="text-xs text-wood-600 mt-1 mb-5">Masukkan PIN panitia untuk mengakses Scan Gate dan data tamu real-time.</p>
-                <form onsubmit="handlePanitiaLogin(event)" class="space-y-4">
-                    <input type="password" id="panitia-pin-input" inputmode="numeric" maxlength="10" placeholder="PIN Panitia"
-                        class="w-full text-center tracking-[0.4em] font-mono text-xl font-black py-3 rounded-xl bg-cream border-2 border-wood-100 text-wood-900 focus:outline-none focus:border-jungle-600">
-                    <button type="submit" class="w-full py-3 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white font-extrabold text-sm shadow-lg transition-colors">
-                        Masuk Portal Panitia
-                    </button>
-                </form>
-                <p class="text-[11px] text-wood-600 mt-4">PIN default: <code class="font-mono font-bold bg-wood-50 px-1.5 py-0.5 rounded">132027</code></p>
-            </div>
-
-            <!-- Dashboard Panitia (Setelah Login) -->
-            <div id="panitia-dashboard" class="hidden space-y-6">
-                <!-- Sub-Navigasi 3 Tab + Logout -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl wood-border shadow-sm">
-                    <div class="flex flex-wrap gap-1.5">
-                        <button id="ptab-btn-scan" onclick="switchPanitiaTab('scan')" class="ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-jungle-600 text-white shadow flex items-center gap-1.5">
-                            <i class="fa-solid fa-camera"></i>
-                            <span>Scan Gate</span>
-                        </button>
-                        <button id="ptab-btn-data" onclick="switchPanitiaTab('data')" class="ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-wood-700 hover:bg-wood-50 flex items-center gap-1.5">
-                            <i class="fa-solid fa-users"></i>
-                            <span>Data Tamu RSVP</span>
-                        </button>
-                        <button id="ptab-btn-manual" onclick="switchPanitiaTab('manual')" class="ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-wood-700 hover:bg-wood-50 flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus-circle"></i>
-                            <span>Buat QR Manual</span>
-                        </button>
-                    </div>
-                    <button onclick="logoutPanitia()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-hibiscus-600 hover:bg-red-50 transition-colors self-end sm:self-auto flex items-center gap-1.5">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>Keluar</span>
-                    </button>
-                </div>
-
-                <!-- ========== TAB 1: SCAN GATE ========== -->
-                <div id="ptab-scan" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Kolom Kiri: Kamera Scanner -->
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="bg-white rounded-3xl wood-border shadow-lg p-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                <div>
-                                    <h3 class="text-base font-black text-wood-900 flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-jungle-600 animate-pulse"></span>
-                                        Pemindai QR Gate
-                                    </h3>
-                                    <p id="scanner-status-text" class="text-xs text-wood-600">Klik "Mulai Kamera" untuk memindai E-Ticket tamu.</p>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <button id="btn-switch-cam" onclick="toggleCameraFacing()" class="hidden px-3 py-2 rounded-xl bg-wood-50 hover:bg-wood-100 text-wood-900 text-xs font-bold border border-wood-100 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-camera-rotate"></i>
-                                        <span>Ganti</span>
-                                    </button>
-                                    <button id="btn-start-scan" onclick="startScanner()" class="px-4 py-2 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white text-xs font-bold shadow flex items-center gap-1.5">
-                                        <i class="fa-solid fa-play"></i>
-                                        <span>Mulai Kamera</span>
-                                    </button>
-                                    <button id="btn-stop-scan" onclick="stopScanner()" class="hidden px-4 py-2 rounded-xl bg-hibiscus-500 hover:bg-hibiscus-600 text-white text-xs font-bold shadow flex items-center gap-1.5">
-                                        <i class="fa-solid fa-stop"></i>
-                                        <span>Stop</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Area Video Scanner -->
-                            <div class="relative w-full bg-wood-900 rounded-2xl overflow-hidden min-h-[270px] sm:min-h-[320px] flex items-center justify-center border-2 border-dashed border-gold-500/60">
-                                <div id="reader" class="w-full h-full"></div>
-                                <div id="camera-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-wood-100 p-6 text-center">
-                                    <i class="fa-solid fa-camera text-4xl mb-2 opacity-50"></i>
-                                    <p class="text-sm font-bold">Kamera belum aktif</p>
-                                    <p class="text-xs opacity-75 mt-1">Gunakan HTTPS / GitHub Pages agar izin kamera aktif di HP</p>
-                                </div>
-                            </div>
-
-                            <!-- Input Kode Manual -->
-                            <form onsubmit="handleManualCodeLookup(event)" class="mt-4 flex gap-2">
-                                <input type="text" id="manual-scan-input" placeholder="Cari Kode Manual (cth: KLS13-AB12)"
-                                    class="flex-1 px-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 text-wood-900 font-mono font-bold text-sm uppercase focus:outline-none focus:border-jungle-600">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-wood-900 font-extrabold text-sm shadow transition-colors whitespace-nowrap">
-                                    Cari Kode
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <!-- Kolom Kanan: Riwayat Scan Terbaru -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-white rounded-3xl wood-border shadow-lg p-5 h-full flex flex-col">
-                            <div class="flex items-center justify-between mb-3">
-                                <h3 class="text-base font-black text-wood-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-clock-rotate-left text-gold-600"></i>
-                                    Riwayat Scan Terbaru
-                                </h3>
-                                <span class="text-[11px] font-bold text-wood-600">Real-Time</span>
-                            </div>
-                            <div id="scan-history-list" class="space-y-2.5 overflow-y-auto max-h-[380px] pr-1 flex-1">
-                                <p class="text-xs text-wood-600 text-center py-8">Belum ada riwayat scan.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ========== TAB 2: DATA TAMU RSVP ========== -->
-                <div id="ptab-data" class="hidden space-y-5">
-                    <!-- 4 Kartu Statistik -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                        <div class="bg-white rounded-2xl wood-border p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-wood-600 uppercase">Total Instansi</p>
-                            <p id="stat-instansi" class="text-2xl sm:text-3xl font-black text-wood-900 mt-1">0</p>
-                        </div>
-                        <div class="bg-white rounded-2xl wood-border p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-wood-600 uppercase">Total Tamu</p>
-                            <p id="stat-tamu" class="text-2xl sm:text-3xl font-black text-jungle-800 mt-1">0</p>
-                        </div>
-                        <div class="bg-white rounded-2xl wood-border p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-wood-600 uppercase">Sudah Masuk</p>
-                            <p id="stat-masuk" class="text-2xl sm:text-3xl font-black text-jungle-600 mt-1">0</p>
-                        </div>
-                        <div class="bg-white rounded-2xl wood-border p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-wood-600 uppercase">Sisa Belum Hadir</p>
-                            <p id="stat-sisa" class="text-2xl sm:text-3xl font-black text-hibiscus-500 mt-1">0</p>
-                        </div>
-                    </div>
-
-                    <!-- Toolbar Pencarian, Filter & Export CSV -->
-                    <div class="bg-white rounded-3xl wood-border shadow-lg p-4 sm:p-5 space-y-4">
-                        <div class="flex flex-col sm:flex-row gap-2.5">
-                            <div class="relative flex-1">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-wood-600 text-xs"></i>
-                                <input type="text" id="filter-search" oninput="renderGuestsTable()" placeholder="Cari instansi, nama tamu, atau kode..."
-                                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-cream border-2 border-wood-100 text-sm focus:outline-none focus:border-jungle-600">
-                            </div>
-                            <select id="filter-status" onchange="renderGuestsTable()" class="px-3 py-2 rounded-xl bg-cream border-2 border-wood-100 text-sm font-semibold text-wood-900 focus:outline-none focus:border-jungle-600">
-                                <option value="ALL">Semua Status</option>
-                                <option value="Belum Hadir">Belum Hadir</option>
-                                <option value="Sebagian">Sebagian</option>
-                                <option value="Selesai">Selesai</option>
-                            </select>
-                            <button onclick="exportGuestsCSV()" class="px-4 py-2 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow whitespace-nowrap">
-                                <i class="fa-solid fa-file-csv"></i>
-                                <span>Export CSV</span>
-                            </button>
-                        </div>
-
-                        <!-- Tabel Real-Time -->
-                        <div class="overflow-x-auto rounded-2xl border border-wood-100">
-                            <table class="w-full text-left text-sm whitespace-nowrap">
-                                <thead class="bg-wood-50 text-wood-800 text-[11px] uppercase tracking-wider font-extrabold border-b border-wood-100">
-                                    <tr>
-                                        <th class="px-4 py-3">Kode</th>
-                                        <th class="px-4 py-3">Instansi</th>
-                                        <th class="px-4 py-3">Daftar Nama</th>
-                                        <th class="px-4 py-3 text-center">Check-In</th>
-                                        <th class="px-4 py-3">Status</th>
-                                        <th class="px-4 py-3 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="guests-table-body" class="divide-y divide-wood-100 bg-white">
-                                    <tr><td colspan="6" class="text-center py-8 text-wood-600 text-sm">Memuat data tamu...</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ========== TAB 3: BUAT QR MANUAL ========== -->
-                <div id="ptab-manual" class="hidden max-w-xl mx-auto">
-                    <div class="bg-white rounded-3xl wood-border shadow-lg p-6 sm:p-8">
-                        <h3 class="text-lg font-black text-wood-900 mb-1">Buat Undangan VIP / Khusus</h3>
-                        <p class="text-xs text-wood-600 mb-5">Data langsung tersimpan ke Firebase Firestore dan otomatis terhubung dengan Scan Gate.</p>
-                        <form onsubmit="handlePanitiaManualCreate(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-extrabold text-wood-800 uppercase mb-1.5">Kode Custom QR</label>
-                                <div class="flex gap-2">
-                                    <input type="text" id="manual-code" required placeholder="Contoh: KLS13-VIP01"
-                                        class="flex-1 px-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 font-mono font-bold uppercase text-sm focus:outline-none focus:border-jungle-600">
-                                    <button type="button" onclick="document.getElementById('manual-code').value = generateUniqueCode()"
-                                        class="px-4 py-2.5 rounded-xl bg-wood-50 hover:bg-wood-100 text-wood-900 text-xs font-bold border border-wood-100">
-                                        Acak
-                                    </button>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-extrabold text-wood-800 uppercase mb-1.5">Instansi / Keterangan</label>
-                                <input type="text" id="manual-instansi" required placeholder="Contoh: VIP Kepala Sekolah / Pembina"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 text-sm focus:outline-none focus:border-jungle-600">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-extrabold text-wood-800 uppercase mb-1.5">Daftar Nama (pisahkan dengan koma)</label>
-                                <textarea id="manual-names" rows="2" required placeholder="Contoh: Budi Santoso, Siti Rahmawati"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 text-sm focus:outline-none focus:border-jungle-600"></textarea>
-                            </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-wood-900 font-extrabold text-sm shadow-lg transition-colors flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-plus-circle"></i>
-                                <span>Simpan & Sinkronkan QR</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-wood-100 bg-white/70 py-4 text-center text-xs text-wood-600 font-medium">
-        KUALISM <strong class="text-gold-700">#13</strong> X Campus Expo SMA Negeri 2 Purwokerto 2027 &bull; Real-Time RSVP &amp; Gate System
-    </footer>
-
-    <!-- ==================== MODAL CHECK-IN SCAN GATE ==================== -->
-    <div id="checkin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wood-900/70 backdrop-blur-sm">
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-gold-500 overflow-hidden">
-            <div id="checkin-modal-header" class="p-5 text-white text-center bg-jungle-700">
-                <span id="checkin-modal-badge" class="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-gold-500 text-wood-900 mb-1.5">TIKET DITEMUKAN</span>
-                <h3 id="checkin-modal-instansi" class="text-lg font-black leading-snug">-</h3>
-                <p id="checkin-modal-code" class="font-mono text-xs opacity-90 mt-0.5">KLS13-XXXX</p>
-            </div>
-            <div class="p-5 space-y-4">
-                <div class="flex items-center justify-between bg-cream rounded-xl p-3 border border-wood-100 text-xs font-bold">
-                    <span class="text-wood-700">Kuota Kehadiran</span>
-                    <span id="checkin-modal-quota" class="text-jungle-800 text-sm font-black">0 / 0 Orang</span>
-                </div>
-
-                <div>
-                    <p class="text-xs font-extrabold text-wood-800 uppercase tracking-wider mb-2">Centang Tamu yang Hadir:</p>
-                    <div id="checkin-names-checklist" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5 pt-2">
-                    <button onclick="closeCheckinModal()" class="py-2.5 rounded-xl bg-wood-100 hover:bg-wood-600 hover:text-white text-wood-900 font-bold text-xs transition-colors">
-                        Tutup
-                    </button>
-                    <button id="btn-confirm-checkin" onclick="confirmCheckin()" class="py-2.5 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white font-extrabold text-xs shadow transition-colors">
-                        Konfirmasi Check-In
-                    </button>
-                </div>
-            </div>
+        <div>
+          <h1 class="brand-title text-lg sm:text-xl leading-tight text-gold-300">KUALISM #13</h1>
+          <p class="text-[11px] sm:text-xs text-jungle-100 leading-tight">Campus Expo SMA Negeri 2 Purwokerto 2027</p>
         </div>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button id="nav-rsvp" onclick="switchView('rsvp')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-gold-400 text-wood-800 shadow">
+          RSVP Tamu
+        </button>
+        <button id="nav-panitia" onclick="switchView('panitia')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-jungle-700 hover:bg-jungle-600 text-white border border-jungle-500">
+          Portal Panitia
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <!-- ==================== MODAL NOTIFIKASI HASIL (HIJAU/KUNING/MERAH) ==================== -->
-    <div id="status-alert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div id="status-alert-card" class="w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-2 text-white">
-            <div id="status-alert-icon" class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl mb-3 shadow-lg bg-white/20"></div>
-            <h3 id="status-alert-title" class="text-xl font-black mb-1"></h3>
-            <p id="status-alert-msg" class="text-sm opacity-95 mb-5"></p>
-            <button onclick="closeStatusAlert()" class="w-full py-3 rounded-xl bg-white text-wood-900 font-extrabold text-sm hover:bg-cream transition-colors">
-                OK
+  <!-- STATUS BAR KONEKSI FIREBASE -->
+  <div id="db-status-bar" class="bg-wood-100 text-wood-700 text-xs py-1.5 px-4 text-center border-b border-wood-200 flex items-center justify-center gap-2">
+    <span id="db-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+    <span id="db-status-text">Menghubungkan ke database cloud (kualism-13)...</span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: RSVP TAMU ==================== -->
+    <section id="view-rsvp" class="max-w-xl mx-auto">
+      <div id="rsvp-form-card" class="bg-white rounded-2xl shadow-xl border-2 border-wood-200 overflow-hidden animate-pop">
+        <div class="bg-gradient-to-r from-jungle-700 to-jungle-600 px-6 py-5 text-white relative">
+          <div class="inline-block bg-gold-400 text-wood-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+            E-INVITATION & RSVP
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Konfirmasi Kehadiran</h2>
+          <p class="text-jungle-100 text-sm mt-1">
+            Isi data instansi dan seluruh nama tamu yang hadir. Anda akan mendapatkan <strong>1 QR Code E-Ticket</strong> untuk rombongan Anda.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="p-6 space-y-5">
+          <div>
+            <label for="input-instansi" class="block text-sm font-bold text-wood-800 mb-1.5">
+              Nama Instansi / Universitas / Sekolah / Komunitas <span class="text-hibiscus-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="input-instansi"
+              required
+              placeholder="Contoh: Universitas Gadjah Mada / Alumni 2024"
+              class="w-full px-4 py-3 rounded-xl border-2 border-wood-200 focus:border-jungle-500 focus:ring-2 focus:ring-jungle-100 outline-none transition text-sm"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-sm font-bold text-wood-800">
+                Daftar Nama Tamu <span class="text-hibiscus-500">*</span>
+              </label>
+              <span id="guest-count-badge" class="text-xs font-semibold bg-jungle-100 text-jungle-700 px-2.5 py-0.5 rounded-full">
+                1 Orang
+              </span>
+            </div>
+            <div id="guest-names-container" class="space-y-2.5">
+              <div class="flex items-center gap-2 guest-name-row">
+                <input
+                  type="text"
+                  required
+                  placeholder="Nama lengkap tamu 1"
+                  class="guest-name-input flex-1 px-4 py-2.5 rounded-xl border-2 border-wood-200 focus:border-jungle-500 focus:ring-2 focus:ring-jungle-100 outline-none transition text-sm"
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="addGuestField()"
+              class="mt-3 w-full py-2.5 border-2 border-dashed border-jungle-500 text-jungle-700 hover:bg-jungle-50 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              Tambah Nama Tamu (Extend)
             </button>
-        </div>
-    </div>
+          </div>
 
-    <!-- ==================== MODAL PREVIEW QR (DARI TABEL) ==================== -->
-    <div id="qr-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wood-900/70 backdrop-blur-sm">
-        <div class="w-full max-w-sm bg-white rounded-3xl p-6 text-center shadow-2xl border-2 border-gold-500">
-            <h3 id="qr-view-instansi" class="text-base font-black text-wood-900"></h3>
-            <p id="qr-view-code" class="font-mono text-sm font-bold text-jungle-700 mb-4"></p>
-            <div id="qr-view-canvas" class="inline-block p-3 bg-white border-2 border-wood-100 rounded-2xl mb-4"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="downloadETicketPNG(activeViewGuest)" class="py-2.5 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white text-xs font-extrabold">
-                    Download PNG
-                </button>
-                <button onclick="document.getElementById('qr-view-modal').classList.add('hidden'); document.getElementById('qr-view-modal').classList.remove('flex');" class="py-2.5 rounded-xl bg-wood-100 text-wood-900 text-xs font-extrabold">
-                    Tutup
-                </button>
+          <button
+            type="submit"
+            id="btn-submit-rsvp"
+            class="w-full py-3.5 bg-gradient-to-r from-jungle-600 to-jungle-700 hover:from-jungle-700 hover:to-jungle-800 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-base"
+          >
+            <span>Submit RSVP & Dapatkan QR Code</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- HASIL E-TICKET QR SETELAH SUBMIT -->
+      <div id="rsvp-ticket-card" class="hidden bg-white rounded-2xl shadow-xl border-2 border-gold-400 overflow-hidden animate-pop">
+        <div class="bg-gradient-to-r from-jungle-800 to-jungle-600 px-6 py-5 text-white text-center">
+          <div class="w-12 h-12 rounded-full bg-gold-400 text-wood-800 mx-auto flex items-center justify-center mb-2 shadow">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-gold-300">RSVP Berhasil!</h2>
+          <p class="text-xs sm:text-sm text-jungle-100 mt-1">Simpan & tunjukkan QR E-Ticket ini di meja registrasi saat hari-H.</p>
+        </div>
+
+        <div class="p-6 text-center space-y-4">
+          <div class="bg-wood-50 border-2 border-dashed border-wood-200 rounded-2xl p-5 inline-block mx-auto">
+            <div id="rsvp-qrcode" class="flex justify-center"></div>
+            <p id="ticket-code-display" class="mt-3 font-mono font-extrabold text-lg tracking-wider text-wood-800 bg-gold-300/60 px-3 py-1 rounded-lg inline-block"></p>
+          </div>
+
+          <div class="bg-jungle-50 rounded-xl p-4 text-left border border-jungle-100">
+            <div class="text-xs text-jungle-700 font-semibold uppercase tracking-wider">Instansi</div>
+            <div id="ticket-instansi-display" class="font-bold text-base text-wood-800 mb-2"></div>
+            <div class="text-xs text-jungle-700 font-semibold uppercase tracking-wider">Daftar Tamu (<span id="ticket-quota-display"></span> Orang)</div>
+            <ul id="ticket-names-list" class="text-sm text-wood-700 list-disc list-inside mt-1 space-y-0.5"></ul>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <button
+              type="button"
+              onclick="downloadCurrentTicket()"
+              class="flex-1 py-3 bg-gold-400 hover:bg-gold-500 text-wood-800 font-bold rounded-xl shadow transition flex items-center justify-center gap-2 text-sm"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              Download E-Ticket (PNG)
+            </button>
+            <button
+              type="button"
+              onclick="resetRsvpForm()"
+              class="py-3 px-4 bg-wood-100 hover:bg-wood-200 text-wood-800 font-semibold rounded-xl transition text-sm"
+            >
+              Isi RSVP Baru
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LOGIN PIN PANITIA ==================== -->
+    <section id="view-panitia-login" class="hidden max-w-sm mx-auto mt-8">
+      <div class="bg-white rounded-2xl shadow-xl border-2 border-wood-200 p-6 text-center animate-pop">
+        <div class="w-14 h-14 rounded-2xl bg-jungle-100 text-jungle-700 mx-auto flex items-center justify-center mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+        </div>
+        <h2 class="font-display text-xl font-bold text-wood-800">Akses Portal Panitia</h2>
+        <p class="text-xs text-wood-600 mt-1 mb-4">Masukkan PIN panitia untuk membuka Scanner & Data RSVP.</p>
+        <form onsubmit="handlePinLogin(event)" class="space-y-3">
+          <input
+            type="password"
+            id="pin-input"
+            inputmode="numeric"
+            placeholder="PIN (default: 132027)"
+            class="w-full px-4 py-3 text-center font-mono text-lg tracking-widest rounded-xl border-2 border-wood-200 focus:border-jungle-500 outline-none"
+          />
+          <p id="pin-error" class="text-xs text-hibiscus-500 font-semibold hidden">PIN salah! Silakan coba lagi.</p>
+          <button type="submit" class="w-full py-3 bg-jungle-700 hover:bg-jungle-800 text-white font-bold rounded-xl transition">
+            Masuk Portal Panitia
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PORTAL PANITIA ==================== -->
+    <section id="view-panitia" class="hidden space-y-6 animate-pop">
+      <!-- Sub Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-2xl shadow border border-wood-200">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="tab-scan" onclick="switchPanitiaTab('scan')" class="px-4 py-2 rounded-xl text-sm font-bold transition bg-jungle-700 text-white shadow">
+            Scan Gate
+          </button>
+          <button id="tab-data" onclick="switchPanitiaTab('data')" class="px-4 py-2 rounded-xl text-sm font-bold transition text-wood-700 hover:bg-wood-100">
+            Data Tamu RSVP
+          </button>
+          <button id="tab-manual" onclick="switchPanitiaTab('manual')" class="px-4 py-2 rounded-xl text-sm font-bold transition text-wood-700 hover:bg-wood-100">
+            Buat QR Manual
+          </button>
+        </div>
+        <button onclick="logoutPanitia()" class="px-3 py-1.5 text-xs font-semibold text-hibiscus-600 hover:bg-red-50 rounded-lg transition">
+          Keluar
+        </button>
+      </div>
+
+      <!-- TAB 1: SCAN GATE -->
+      <div id="panel-scan" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-white rounded-2xl shadow-lg border-2 border-wood-200 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-lg font-bold text-wood-800">Kamera Scanner</h3>
+              <select id="camera-select" class="text-xs border border-wood-200 rounded-lg px-2 py-1 bg-wood-50 max-w-[160px] hidden"></select>
             </div>
+            <div id="reader" class="w-full min-h-[260px] bg-wood-900/5 rounded-xl overflow-hidden flex items-center justify-center border-2 border-dashed border-wood-200">
+              <span class="text-xs text-wood-500">Klik tombol di bawah untuk mengaktifkan kamera</span>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button id="btn-start-scan" onclick="startScanner()" class="flex-1 py-2.5 bg-jungle-600 hover:bg-jungle-700 text-white font-bold rounded-xl text-sm transition">
+                Mulai Kamera
+              </button>
+              <button id="btn-stop-scan" onclick="stopScanner()" class="hidden flex-1 py-2.5 bg-hibiscus-500 hover:bg-hibiscus-600 text-white font-bold rounded-xl text-sm transition">
+                Hentikan Kamera
+              </button>
+            </div>
+            <p class="text-[11px] text-wood-500 mt-2">
+              *Jika kamera gagal diakses, pastikan halaman dibuka lewat <strong>HTTPS</strong> (GitHub Pages / Netlify) dan izin kamera diaktifkan.
+            </p>
+          </div>
+
+          <!-- Input Manual -->
+          <div class="bg-white rounded-2xl shadow border border-wood-200 p-5">
+            <h3 class="font-bold text-sm text-wood-800 mb-2">Cari / Check-in Kode Manual</h3>
+            <form onsubmit="handleManualCode(event)" class="flex gap-2">
+              <input
+                type="text"
+                id="manual-code-input"
+                placeholder="Contoh: K13-ABCD"
+                class="flex-1 px-3 py-2.5 rounded-xl border-2 border-wood-200 focus:border-jungle-500 outline-none text-sm uppercase font-mono"
+              />
+              <button type="submit" class="px-4 py-2.5 bg-wood-700 hover:bg-wood-800 text-white font-bold rounded-xl text-sm transition">
+                Cek Kode
+              </button>
+            </form>
+          </div>
         </div>
+
+        <!-- Panel Hasil Scan & Checklist -->
+        <div class="lg:col-span-6 space-y-4">
+          <div id="scan-result-box" class="bg-white rounded-2xl shadow-lg border-2 border-wood-200 p-5 min-h-[260px] flex flex-col justify-center">
+            <div class="text-center text-wood-400">
+              <svg class="w-12 h-12 mx-auto mb-2 opacity-60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/></svg>
+              <p class="text-sm font-semibold">Menunggu Scan QR Tamu...</p>
+              <p class="text-xs mt-1">Data tamu & checklist kehadiran akan muncul di sini.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow border border-wood-200 p-5">
+            <h3 class="font-bold text-sm text-wood-800 mb-2">Riwayat Aktivitas Scan Terbaru</h3>
+            <ul id="recent-logs" class="space-y-2 text-xs max-h-48 overflow-y-auto">
+              <li class="text-wood-400 italic">Belum ada aktivitas scan pada sesi ini.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DATA TAMU RSVP -->
+      <div id="panel-data" class="hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white p-4 rounded-2xl shadow border border-wood-200">
+            <div class="text-xs text-wood-500 font-semibold">Total Instansi / QR</div>
+            <div id="stat-instansi" class="text-2xl font-display font-bold text-wood-800 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl shadow border border-wood-200">
+            <div class="text-xs text-wood-500 font-semibold">Total Tamu RSVP</div>
+            <div id="stat-total-guests" class="text-2xl font-display font-bold text-jungle-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl shadow border border-wood-200">
+            <div class="text-xs text-wood-500 font-semibold">Sudah Hadir</div>
+            <div id="stat-checked-in" class="text-2xl font-display font-bold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl shadow border border-wood-200">
+            <div class="text-xs text-wood-500 font-semibold">Belum Hadir</div>
+            <div id="stat-remaining" class="text-2xl font-display font-bold text-amber-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-wood-200 overflow-hidden">
+          <div class="p-4 border-b border-wood-100 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+            <input
+              type="text"
+              id="search-input"
+              oninput="renderDataTable()"
+              placeholder="Cari kode, instansi, atau nama tamu..."
+              class="flex-1 px-3.5 py-2 rounded-xl border border-wood-200 text-sm outline-none focus:border-jungle-500"
+            />
+            <div class="flex gap-2">
+              <select id="filter-status" onchange="renderDataTable()" class="px-3 py-2 rounded-xl border border-wood-200 text-sm bg-wood-50 outline-none">
+                <option value="all">Semua Status</option>
+                <option value="pending">Belum Hadir</option>
+                <option value="partial">Hadir Sebagian</option>
+                <option value="done">Hadir Semua</option>
+              </select>
+              <button onclick="exportCSV()" class="px-3.5 py-2 bg-jungle-600 hover:bg-jungle-700 text-white text-sm font-bold rounded-xl transition whitespace-nowrap">
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-wood-50 text-wood-600 text-xs uppercase tracking-wider border-b border-wood-200">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Kode QR</th>
+                  <th class="px-4 py-3 font-bold">Instansi</th>
+                  <th class="px-4 py-3 font-bold">Daftar Tamu</th>
+                  <th class="px-4 py-3 font-bold">Kehadiran</th>
+                  <th class="px-4 py-3 font-bold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="data-table-body" class="divide-y divide-wood-100">
+                <tr><td colspan="5" class="px-4 py-8 text-center text-wood-400">Memuat data dari Firebase...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BUAT QR MANUAL -->
+      <div id="panel-manual" class="hidden max-w-xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-lg border-2 border-wood-200 p-6">
+          <h3 class="font-display text-xl font-bold text-wood-800 mb-1">Buat QR Undangan Manual (VIP / Khusus)</h3>
+          <p class="text-xs text-wood-600 mb-4">Gunakan fitur ini untuk membuat undangan dengan kode kustom dan kuota tertentu.</p>
+          <form onsubmit="handleManualCreate(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-wood-700 mb-1">Kode QR Kustom (opsional, biarkan kosong untuk acak)</label>
+              <input type="text" id="create-code" placeholder="Contoh: K13-VIP01" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-wood-200 text-sm font-mono uppercase outline-none focus:border-jungle-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-wood-700 mb-1">Instansi / Keterangan <span class="text-hibiscus-500">*</span></label>
+              <input type="text" id="create-instansi" required placeholder="Contoh: Kepala Sekolah SMAN 2 Purwokerto" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-wood-200 text-sm outline-none focus:border-jungle-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-wood-700 mb-1">Nama Tamu (pisahkan dengan koma atau baris baru) <span class="text-hibiscus-500">*</span></label>
+              <textarea id="create-names" rows="3" required placeholder="Budi Santoso, Siti Rahma" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-wood-200 text-sm outline-none focus:border-jungle-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 bg-gold-400 hover:bg-gold-500 text-wood-800 font-bold rounded-xl shadow transition">
+              Simpan & Generate QR Code
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL LIHAT QR -->
+  <div id="qr-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop">
+      <h3 id="modal-instansi" class="font-display font-bold text-lg text-wood-800"></h3>
+      <p id="modal-code" class="font-mono text-sm font-bold text-jungle-700 mt-0.5"></p>
+      <div id="modal-qrcode" class="flex justify-center my-4 p-3 bg-wood-50 rounded-xl border border-wood-200"></div>
+      <div class="flex gap-2">
+        <button onclick="downloadModalTicket()" class="flex-1 py-2.5 bg-gold-400 hover:bg-gold-500 text-wood-800 font-bold rounded-xl text-sm">
+          Download PNG
+        </button>
+        <button onclick="closeQrModal()" class="py-2.5 px-4 bg-wood-100 hover:bg-wood-200 text-wood-700 font-semibold rounded-xl text-sm">
+          Tutup
+        </button>
+      </div>
     </div>
+  </div>
 
-    <!-- ==================== TOAST CONTAINER ==================== -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+  <!-- FOOTER -->
+  <footer class="text-center py-4 text-xs text-wood-500 border-t border-wood-200/70 bg-white/60">
+    KUALISM #13 X Campus Expo SMA Negeri 2 Purwokerto 2027 &bull; Realtime Cloud Sync
+  </footer>
 
-    <!-- ==================== FIREBASE & APP SCRIPT ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
-            getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. KONFIGURASI FIREBASE MILIK PENGGUNA
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7jc-bGuYfvEWH7-qIRDo0qpkl4QvMWbU",
+      authDomain: "kualism-13.firebaseapp.com",
+      projectId: "kualism-13",
+      storageBucket: "kualism-13.firebasestorage.app",
+      messagingSenderId: "481047032882",
+      appId: "1:481047032882:web:46b525314fdce8d45e782b",
+      measurementId: "G-NG6WQ15ZJ8"
+    };
 
-        // ---- Konfigurasi Global ----
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kualism13-expo';
-        const PANITIA_PIN = '132027';
-        const LOCAL_STORAGE_KEY = 'kualism13_rsvp_fallback';
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const COLLECTION = 'rsvp_guests';
+    const COMMITTEE_PIN = '132027';
 
-        let db = null;
-        let auth = null;
-        let isFirebaseReady = false;
-        let guestsList = [];
-        let scanHistory = [];
-        let activeCheckinGuest = null;
-        let activeViewGuest = null;
-        let currentCreatedTicket = null;
-        let html5Qrcode = null;
-        let isScanning = false;
-        let facingMode = 'environment';
-        let scanLock = false;
+    // State global
+    let allGuests = [];
+    let currentTicket = null;
+    let modalTicket = null;
+    let isPanitiaAuth = false;
+    let html5QrCode = null;
+    let isScanning = false;
+    let lastScanCode = '';
+    let lastScanTime = 0;
 
-        // ---- Helper Status Koneksi ----
-        function setConnBadge(online, text) {
-            const dot = document.getElementById('conn-dot');
-            const label = document.getElementById('conn-text');
-            if (online) {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-jungle-600';
-                label.innerText = text || 'Real-Time Aktif';
-            } else {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-hibiscus-500';
-                label.innerText = text || 'Mode Lokal';
-            }
+    // 2. LISTEN REAL-TIME FIRESTORE
+    db.collection(COLLECTION).orderBy('createdAt', 'desc').onSnapshot(
+      (snapshot) => {
+        allGuests = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setDbStatus(true, `Terhubung ke Cloud • ${allGuests.length} Instansi terdaftar`);
+        renderDataTable();
+      },
+      (error) => {
+        console.error('Firestore Error:', error);
+        setDbStatus(false, 'Gagal terhubung ke Firestore. Pastikan database & Rules sudah aktif.');
+      }
+    );
+
+    function setDbStatus(ok, text) {
+      const dot = document.getElementById('db-dot');
+      const label = document.getElementById('db-status-text');
+      label.textContent = text;
+      dot.className = ok ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-red-500';
+    }
+
+    // 3. NAVIGASI VIEW & HASH
+    function switchView(view) {
+      const vRsvp = document.getElementById('view-rsvp');
+      const vLogin = document.getElementById('view-panitia-login');
+      const vPanitia = document.getElementById('view-panitia');
+      const navRsvp = document.getElementById('nav-rsvp');
+      const navPanitia = document.getElementById('nav-panitia');
+
+      vRsvp.classList.add('hidden');
+      vLogin.classList.add('hidden');
+      vPanitia.classList.add('hidden');
+
+      if (view === 'panitia') {
+        window.location.hash = '#panitia';
+        navRsvp.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-jungle-700 hover:bg-jungle-600 text-white border border-jungle-500';
+        navPanitia.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-gold-400 text-wood-800 shadow';
+        if (isPanitiaAuth) {
+          vPanitia.classList.remove('hidden');
+        } else {
+          vLogin.classList.remove('hidden');
         }
+      } else {
+        stopScanner();
+        window.location.hash = '#rsvp';
+        vRsvp.classList.remove('hidden');
+        navRsvp.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-gold-400 text-wood-800 shadow';
+        navPanitia.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-jungle-700 hover:bg-jungle-600 text-white border border-jungle-500';
+      }
+    }
 
-        // ---- Helper LocalStorage Fallback ----
-        function loadLocalFallback() {
-            try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                guestsList = raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                guestsList = [];
-            }
-            updateDashboardStats();
-            renderGuestsTable();
+    function handlePinLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === COMMITTEE_PIN) {
+        isPanitiaAuth = true;
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('pin-input').value = '';
+        switchView('panitia');
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutPanitia() {
+      isPanitiaAuth = false;
+      stopScanner();
+      switchView('rsvp');
+    }
+
+    function switchPanitiaTab(tab) {
+      ['scan', 'data', 'manual'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? 'px-4 py-2 rounded-xl text-sm font-bold transition bg-jungle-700 text-white shadow'
+          : 'px-4 py-2 rounded-xl text-sm font-bold transition text-wood-700 hover:bg-wood-100';
+      });
+      if (tab !== 'scan') stopScanner();
+    }
+
+    // 4. FORM RSVP TAMU
+    function addGuestField() {
+      const container = document.getElementById('guest-names-container');
+      const index = container.children.length + 1;
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 guest-name-row animate-pop';
+      row.innerHTML = `
+        <input
+          type="text"
+          required
+          placeholder="Nama lengkap tamu ${index}"
+          class="guest-name-input flex-1 px-4 py-2.5 rounded-xl border-2 border-wood-200 focus:border-jungle-500 focus:ring-2 focus:ring-jungle-100 outline-none transition text-sm"
+        />
+        <button type="button" onclick="removeGuestField(this)" class="p-2.5 text-hibiscus-500 hover:bg-red-50 rounded-xl transition" title="Hapus nama">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      `;
+      container.appendChild(row);
+      updateGuestCountBadge();
+    }
+
+    function removeGuestField(btn) {
+      btn.closest('.guest-name-row').remove();
+      updateGuestCountBadge();
+    }
+
+    function updateGuestCountBadge() {
+      const count = document.querySelectorAll('.guest-name-input').length;
+      document.getElementById('guest-count-badge').textContent = `${count} Orang`;
+    }
+
+    function generateUniqueCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let result = 'K13-';
+      for (let i = 0; i < 4; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const instansi = document.getElementById('input-instansi').value.trim();
+      const nameInputs = Array.from(document.querySelectorAll('.guest-name-input'));
+      const names = nameInputs.map(i => i.value.trim()).filter(Boolean);
+
+      if (!instansi || names.length === 0) return;
+
+      const btn = document.getElementById('btn-submit-rsvp');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Menyimpan RSVP...</span>';
+
+      const code = generateUniqueCode();
+      const guestList = names.map(name => ({ name, checkedIn: false, checkedInAt: null }));
+
+      const docData = {
+        code,
+        instansi,
+        guests: guestList,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        source: 'rsvp'
+      };
+
+      try {
+        await db.collection(COLLECTION).doc(code).set(docData);
+        currentTicket = { code, instansi, guests: guestList };
+        showRsvpTicket(currentTicket);
+      } catch (err) {
+        alert('Gagal menyimpan RSVP ke Firebase: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Submit RSVP & Dapatkan QR Code</span>';
+      }
+    });
+
+    function showRsvpTicket(ticket) {
+      document.getElementById('rsvp-form-card').classList.add('hidden');
+      document.getElementById('rsvp-ticket-card').classList.remove('hidden');
+
+      document.getElementById('ticket-code-display').textContent = ticket.code;
+      document.getElementById('ticket-instansi-display').textContent = ticket.instansi;
+      document.getElementById('ticket-quota-display').textContent = ticket.guests.length;
+
+      const ul = document.getElementById('ticket-names-list');
+      ul.innerHTML = ticket.guests.map(g => `<li>${escapeHtml(g.name)}</li>`).join('');
+
+      const qrEl = document.getElementById('rsvp-qrcode');
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, {
+        text: ticket.code,
+        width: 190,
+        height: 190,
+        colorDark: '#1b4421',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function resetRsvpForm() {
+      document.getElementById('rsvp-form').reset();
+      document.getElementById('guest-names-container').innerHTML = `
+        <div class="flex items-center gap-2 guest-name-row">
+          <input type="text" required placeholder="Nama lengkap tamu 1" class="guest-name-input flex-1 px-4 py-2.5 rounded-xl border-2 border-wood-200 focus:border-jungle-500 focus:ring-2 focus:ring-jungle-100 outline-none transition text-sm" />
+        </div>`;
+      updateGuestCountBadge();
+      document.getElementById('rsvp-ticket-card').classList.add('hidden');
+      document.getElementById('rsvp-form-card').classList.remove('hidden');
+    }
+
+    // 5. DOWNLOAD E-TICKET SEBAGAI PNG (HTML5 CANVAS)
+    function downloadCurrentTicket() {
+      if (!currentTicket) return;
+      renderAndDownloadTicket(currentTicket, 'rsvp-qrcode');
+    }
+
+    function downloadModalTicket() {
+      if (!modalTicket) return;
+      renderAndDownloadTicket(modalTicket, 'modal-qrcode');
+    }
+
+    function renderAndDownloadTicket(ticket, qrContainerId) {
+      const qrCanvas = document.querySelector(`#${qrContainerId} canvas`);
+      if (!qrCanvas) {
+        alert('QR Code belum siap, coba beberapa saat lagi.');
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 820 + Math.max(0, (ticket.guests.length - 3) * 28);
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#fdfbf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header
+      ctx.fillStyle = '#1b4421';
+      ctx.fillRect(0, 0, canvas.width, 150);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(0, 150, canvas.width, 8);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText('KUALISM #13', 300, 72);
+      ctx.fillStyle = '#e0f2dc';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('X Campus Expo SMA Negeri 2 Purwokerto 2027', 300, 112);
+
+      // QR Box
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#ecd1b5';
+      ctx.lineWidth = 4;
+      ctx.fillRect(140, 200, 320, 320);
+      ctx.strokeRect(140, 200, 320, 320);
+      ctx.drawImage(qrCanvas, 170, 230, 260, 260);
+
+      // Code Badge
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(175, 545, 250, 48);
+      ctx.fillStyle = '#3b2410';
+      ctx.font = 'bold 28px monospace';
+      ctx.fillText(ticket.code, 300, 579);
+
+      // Details
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#2d7236';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('INSTANSI', 60, 645);
+      ctx.fillStyle = '#3b2410';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(ticket.instansi, 60, 678);
+
+      ctx.fillStyle = '#2d7236';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(`DAFTAR TAMU (${ticket.guests.length} ORANG)`, 60, 725);
+      ctx.fillStyle = '#533317';
+      ctx.font = '19px sans-serif';
+      ticket.guests.forEach((g, idx) => {
+        ctx.fillText(`• ${g.name}`, 65, 758 + idx * 28);
+      });
+
+      const link = document.createElement('a');
+      link.download = `E-Ticket_${ticket.code}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // 6. KAMERA SCANNER (HTML5-QRCODE)
+    async function startScanner() {
+      if (isScanning) return;
+      try {
+        if (!html5QrCode) {
+          html5QrCode = new Html5Qrcode('reader');
         }
-        function saveLocalFallback() {
-            try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(guestsList));
-            } catch (e) {}
+        const devices = await Html5Qrcode.getCameras();
+        if (!devices || devices.length === 0) {
+          alert('Kamera tidak ditemukan pada perangkat ini.');
+          return;
         }
-
-        // ---- Inisialisasi Firebase Firestore ----
-        async function initFirebase() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    setConnBadge(false, 'Mode Lokal');
-                    loadLocalFallback();
-                    return;
-                }
-                // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-                const firebaseConfig = {
-                  apiKey: "AIzaSyA7jc-bGuYfvEWH7-qIRDo0qpkl4QvMWbU",
-                  authDomain: "kualism-13.firebaseapp.com",
-                  projectId: "kualism-13",
-                  storageBucket: "kualism-13.firebasestorage.app",
-                  messagingSenderId: "481047032882",
-                  appId: "1:481047032882:web:46b525314fdce8d45e782b",
-                  measurementId: "G-NG6WQ15ZJ8"
-                };
-
-                // Wajib Auth dulu sebelum query (RULE 3)
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                if (!auth.currentUser) {
-                    setConnBadge(false, 'Mode Lokal');
-                    loadLocalFallback();
-                    return;
-                }
-
-                isFirebaseReady = true;
-                setConnBadge(true, 'Real-Time Aktif');
-
-                // Listener Real-Time Collection (RULE 1 & RULE 2)
-                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'rsvp_guests');
-                onSnapshot(colRef, (snapshot) => {
-                    const items = [];
-                    snapshot.forEach((docSnap) => {
-                        items.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    // Sort terbaru di JavaScript memory
-                    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    guestsList = items;
-                    saveLocalFallback();
-                    updateDashboardStats();
-                    renderGuestsTable();
-                }, (error) => {
-                    console.error('Firestore snapshot error:', error);
-                    setConnBadge(false, 'Mode Lokal');
-                    loadLocalFallback();
-                });
-
-            } catch (err) {
-                console.warn('Firebase init fallback ke lokal:', err);
-                setConnBadge(false, 'Mode Lokal');
-                loadLocalFallback();
-            }
-        }
-
-        // ---- CRUD Guest (Firestore + Fallback) ----
-        async function saveGuestRecord(guest) {
-            // Selalu simpan ke memori/localStorage agar responsif
-            const idx = guestsList.findIndex(g => g.code === guest.code);
-            if (idx >= 0) guestsList[idx] = guest;
-            else guestsList.unshift(guest);
-            saveLocalFallback();
-            updateDashboardStats();
-            renderGuestsTable();
-
-            if (isFirebaseReady && auth?.currentUser) {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rsvp_guests', guest.code);
-                await setDoc(docRef, guest);
-            }
-        }
-
-        async function updateGuestRecord(code, patchData) {
-            const idx = guestsList.findIndex(g => g.code === code);
-            if (idx >= 0) {
-                guestsList[idx] = { ...guestsList[idx], ...patchData };
-                saveLocalFallback();
-                updateDashboardStats();
-                renderGuestsTable();
-            }
-            if (isFirebaseReady && auth?.currentUser) {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rsvp_guests', code);
-                await updateDoc(docRef, patchData);
-            }
-        }
-
-        async function deleteGuestRecord(code) {
-            guestsList = guestsList.filter(g => g.code !== code);
-            saveLocalFallback();
-            updateDashboardStats();
-            renderGuestsTable();
-
-            if (isFirebaseReady && auth?.currentUser) {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rsvp_guests', code);
-                await deleteDoc(docRef);
-            }
-        }
-
-        // ---- Generator Kode Unik ----
-        window.generateUniqueCode = function() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let part = '';
-            for (let i = 0; i < 4; i++) {
-                part += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return `KLS13-${part}`;
-        };
-
-        // ---- Audio Beep (Web Audio API) ----
-        function playBeep(type) {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                if (type === 'success') {
-                    osc.frequency.setValueAtTime(880, ctx.currentTime);
-                    osc.frequency.setValueAtTime(1174, ctx.currentTime + 0.08);
-                    gain.gain.setValueAtTime(0.18, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
-                    osc.start(); osc.stop(ctx.currentTime + 0.25);
-                } else if (type === 'warning') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(440, ctx.currentTime);
-                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
-                    osc.start(); osc.stop(ctx.currentTime + 0.3);
-                } else {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(200, ctx.currentTime);
-                    gain.gain.setValueAtTime(0.18, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
-                    osc.start(); osc.stop(ctx.currentTime + 0.35);
-                }
-            } catch (e) {}
-        }
-
-        // ---- Navigasi 2 Halaman (#rsvp & #panitia) ----
-        window.navigateTo = function(page) {
-            window.location.hash = page;
-            applyRoute();
-        };
-
-        function applyRoute() {
-            const hash = window.location.hash.replace('#', '') || 'rsvp';
-            const rsvpPage = document.getElementById('page-rsvp');
-            const panitiaPage = document.getElementById('page-panitia');
-            const navRsvp = document.getElementById('nav-rsvp');
-            const navPanitia = document.getElementById('nav-panitia');
-
-            if (hash === 'panitia') {
-                rsvpPage.classList.add('hidden');
-                panitiaPage.classList.remove('hidden');
-                navPanitia.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-jungle-600 text-white shadow';
-                navRsvp.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-wood-700 hover:bg-white';
-            } else {
-                panitiaPage.classList.add('hidden');
-                rsvpPage.classList.remove('hidden');
-                navRsvp.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-jungle-600 text-white shadow';
-                navPanitia.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-wood-700 hover:bg-white';
-                stopScanner();
-            }
-        }
-        window.addEventListener('hashchange', applyRoute);
-
-        // ---- HALAMAN 1: LOGIKA RSVP DINAMIS ----
-        window.addRSVPNameField = function() {
-            const container = document.getElementById('rsvp-names-container');
-            const count = container.querySelectorAll('.rsvp-name-row').length + 1;
-            const row = document.createElement('div');
-            row.className = 'rsvp-name-row flex items-center gap-2';
-            row.innerHTML = `
-                <div class="relative flex-1">
-                    <span class="row-num absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gold-700">${count}.</span>
-                    <input type="text" required placeholder="Nama lengkap tamu..."
-                        class="rsvp-name-input w-full pl-9 pr-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 text-wood-900 font-medium text-sm focus:outline-none focus:border-jungle-600 transition-colors">
-                </div>
-                <button type="button" onclick="removeRSVPNameField(this)" title="Hapus nama"
-                    class="w-10 h-10 rounded-xl bg-red-50 hover:bg-hibiscus-500 text-hibiscus-500 hover:text-white border border-red-200 font-black text-lg transition-colors flex items-center justify-center shrink-0">
-                    &times;
-                </button>
-            `;
-            container.appendChild(row);
-            updateRSVPNameNumbers();
-        };
-
-        window.removeRSVPNameField = function(btn) {
-            btn.closest('.rsvp-name-row').remove();
-            updateRSVPNameNumbers();
-        };
-
-        function updateRSVPNameNumbers() {
-            const rows = document.querySelectorAll('#rsvp-names-container .rsvp-name-row');
-            rows.forEach((row, idx) => {
-                row.querySelector('.row-num').innerText = `${idx + 1}.`;
-            });
-            document.getElementById('rsvp-name-count-badge').innerText = `${rows.length} Orang`;
-        }
-
-        window.handleRSVPSubmit = async function(e) {
-            e.preventDefault();
-            const instansi = document.getElementById('rsvp-instansi').value.trim();
-            const nameInputs = document.querySelectorAll('.rsvp-name-input');
-            const names = Array.from(nameInputs).map(i => i.value.trim()).filter(Boolean);
-
-            if (!instansi || names.length === 0) {
-                showToast('Mohon lengkapi instansi dan minimal 1 nama tamu.', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('btn-submit-rsvp');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
-
-            const code = generateUniqueCode();
-            const newGuest = {
-                code,
-                instansi,
-                names,
-                quota: names.length,
-                checkedInCount: 0,
-                checkedInNames: [],
-                status: 'Belum Hadir',
-                createdAt: Date.now()
-            };
-
-            try {
-                await saveGuestRecord(newGuest);
-                currentCreatedTicket = newGuest;
-                renderCreatedETicket(newGuest);
-                showToast('RSVP berhasil! E-Ticket QR kamu siap digunakan.', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Gagal menyimpan RSVP. Coba lagi.', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-qrcode text-gold-400"></i> <span>Daftar & Buat E-Ticket QR</span>';
-            }
-        };
-
-        function renderCreatedETicket(guest) {
-            document.getElementById('rsvp-form-card').classList.add('hidden');
-            document.getElementById('rsvp-ticket-card').classList.remove('hidden');
-
-            document.getElementById('ticket-code-display').innerText = guest.code;
-            document.getElementById('ticket-instansi-display').innerText = guest.instansi;
-            document.getElementById('ticket-quota-display').innerText = `${guest.quota} Orang`;
-            document.getElementById('ticket-names-display').innerHTML = guest.names
-                .map(n => `<li>${escapeHtml(n)}</li>`).join('');
-
-            const qrEl = document.getElementById('rsvp-qrcode-render');
-            qrEl.innerHTML = '';
-            new QRCode(qrEl, {
-                text: guest.code,
-                width: 180,
-                height: 180,
-                colorDark: '#3E2723',
-                colorLight: '#FFFFFF',
-                correctLevel: QRCode.CorrectLevel.H
-            });
-        }
-
-        window.resetRSVPForm = function() {
-            document.getElementById('rsvp-form').reset();
-            const container = document.getElementById('rsvp-names-container');
-            container.innerHTML = `
-                <div class="rsvp-name-row flex items-center gap-2">
-                    <div class="relative flex-1">
-                        <span class="row-num absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gold-700">1.</span>
-                        <input type="text" required placeholder="Nama lengkap tamu..."
-                            class="rsvp-name-input w-full pl-9 pr-4 py-2.5 rounded-xl bg-cream border-2 border-wood-100 text-wood-900 font-medium text-sm focus:outline-none focus:border-jungle-600 transition-colors">
-                    </div>
-                </div>
-            `;
-            updateRSVPNameNumbers();
-            document.getElementById('rsvp-ticket-card').classList.add('hidden');
-            document.getElementById('rsvp-form-card').classList.remove('hidden');
-        };
-
-        // ---- Download E-Ticket sebagai PNG (Canvas Gabungan Info + QR) ----
-        window.downloadETicketPNG = function(guest) {
-            if (!guest) return;
-            const tempDiv = document.createElement('div');
-            new QRCode(tempDiv, {
-                text: guest.code,
-                width: 260,
-                height: 260,
-                colorDark: '#3E2723',
-                colorLight: '#FFFFFF',
-                correctLevel: QRCode.CorrectLevel.H
-            });
-
-            setTimeout(() => {
-                const qrCanvas = tempDiv.querySelector('canvas');
-                const canvas = document.createElement('canvas');
-                const width = 600;
-                const namesHeight = guest.names.length * 28;
-                const height = 610 + namesHeight;
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-
-                // Background krem
-                ctx.fillStyle = '#FFFDF7';
-                ctx.fillRect(0, 0, width, height);
-
-                // Header hijau-cokelat
-                const grad = ctx.createLinearGradient(0, 0, width, 120);
-                grad.addColorStop(0, '#3E2723');
-                grad.addColorStop(1, '#1B5E20');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, width, 125);
-
-                // Border emas
-                ctx.strokeStyle = '#FBC02D';
-                ctx.lineWidth = 8;
-                ctx.strokeRect(4, 4, width - 8, height - 8);
-
-                // Teks Header
-                ctx.fillStyle = '#FBC02D';
-                ctx.font = 'bold 28px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('KUALISM #13', width / 2, 55);
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = '600 16px Inter, sans-serif';
-                ctx.fillText('X Campus Expo SMA Negeri 2 Purwokerto 2027', width / 2, 85);
-
-                // Kotak QR
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(width / 2 - 145, 155, 290, 290);
-                ctx.strokeStyle = '#D7CCC8';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(width / 2 - 145, 155, 290, 290);
-                if (qrCanvas) {
-                    ctx.drawImage(qrCanvas, width / 2 - 130, 170, 260, 260);
-                }
-
-                // Kode Tiket
-                ctx.fillStyle = '#1B5E20';
-                ctx.font = '900 32px monospace';
-                ctx.fillText(guest.code, width / 2, 495);
-
-                // Instansi
-                ctx.fillStyle = '#3E2723';
-                ctx.font = '800 20px Inter, sans-serif';
-                ctx.fillText(guest.instansi, width / 2, 535);
-
-                // Daftar Nama
-                ctx.fillStyle = '#5D4037';
-                ctx.font = '600 16px Inter, sans-serif';
-                ctx.fillText(`Kuota: ${guest.quota} Orang`, width / 2, 565);
-
-                ctx.textAlign = 'left';
-                ctx.fillStyle = '#3E2723';
-                ctx.font = '500 15px Inter, sans-serif';
-                guest.names.forEach((name, idx) => {
-                    ctx.fillText(`${idx + 1}. ${name}`, 70, 600 + idx * 26);
-                });
-
-                const link = document.createElement('a');
-                link.download = `ETicket_${guest.code}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                showToast('E-Ticket PNG berhasil diunduh!', 'success');
-            }, 100);
-        };
-
-        // ---- HALAMAN 2: LOGIN & TAB PANITIA ----
-        window.handlePanitiaLogin = function(e) {
-            e.preventDefault();
-            const pin = document.getElementById('panitia-pin-input').value.trim();
-            if (pin === PANITIA_PIN) {
-                document.getElementById('panitia-login-box').classList.add('hidden');
-                document.getElementById('panitia-dashboard').classList.remove('hidden');
-                document.getElementById('panitia-pin-input').value = '';
-                showToast('Berhasil masuk Portal Panitia.', 'success');
-            } else {
-                playBeep('error');
-                showToast('PIN salah! Silakan coba lagi.', 'error');
-            }
-        };
-
-        window.logoutPanitia = function() {
-            stopScanner();
-            document.getElementById('panitia-dashboard').classList.add('hidden');
-            document.getElementById('panitia-login-box').classList.remove('hidden');
-        };
-
-        window.switchPanitiaTab = function(tab) {
-            ['scan', 'data', 'manual'].forEach(t => {
-                document.getElementById(`ptab-${t}`).classList.add('hidden');
-                document.getElementById(`ptab-btn-${t}`).className = 'ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-wood-700 hover:bg-wood-50 flex items-center gap-1.5';
-            });
-            document.getElementById(`ptab-${tab}`).classList.remove('hidden');
-            document.getElementById(`ptab-btn-${tab}`).className = 'ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-jungle-600 text-white shadow flex items-center gap-1.5';
-            if (tab !== 'scan') stopScanner();
-        };
-
-        // ---- SCANNER KAMERA ----
-        window.startScanner = function() {
-            if (isScanning) return;
-            document.getElementById('camera-placeholder').classList.add('hidden');
-            if (!html5Qrcode) html5Qrcode = new Html5Qrcode('reader');
-
-            html5Qrcode.start(
-                { facingMode },
-                { fps: 10, qrbox: { width: 220, height: 220 } },
-                (decodedText) => {
-                    if (!scanLock) {
-                        scanLock = true;
-                        lookupAndOpenCheckin(decodedText);
-                    }
-                },
-                () => {}
-            ).then(() => {
-                isScanning = true;
-                document.getElementById('btn-start-scan').classList.add('hidden');
-                document.getElementById('btn-stop-scan').classList.remove('hidden');
-                document.getElementById('btn-switch-cam').classList.remove('hidden');
-                document.getElementById('scanner-status-text').innerText = `Kamera aktif (${facingMode === 'environment' ? 'Belakang' : 'Depan'}).`;
-            }).catch(() => {
-                document.getElementById('camera-placeholder').classList.remove('hidden');
-                showToast('Gagal mengakses kamera. Gunakan HTTPS/GitHub Pages atau input kode manual.', 'error');
-            });
-        };
-
-        window.stopScanner = function() {
-            if (!isScanning || !html5Qrcode) return;
-            html5Qrcode.stop().then(() => {
-                isScanning = false;
-                document.getElementById('camera-placeholder').classList.remove('hidden');
-                document.getElementById('btn-start-scan').classList.remove('hidden');
-                document.getElementById('btn-stop-scan').classList.add('hidden');
-                document.getElementById('btn-switch-cam').classList.add('hidden');
-                document.getElementById('scanner-status-text').innerText = 'Kamera dihentikan.';
-            }).catch(() => {});
-        };
-
-        window.toggleCameraFacing = function() {
-            facingMode = facingMode === 'environment' ? 'user' : 'environment';
-            if (isScanning) {
-                html5Qrcode.stop().then(() => {
-                    isScanning = false;
-                    startScanner();
-                });
-            }
-        };
-
-        window.handleManualCodeLookup = function(e) {
-            e.preventDefault();
-            const val = document.getElementById('manual-scan-input').value.trim();
-            if (val) {
-                lookupAndOpenCheckin(val);
-                document.getElementById('manual-scan-input').value = '';
-            }
-        };
-
-        function lookupAndOpenCheckin(rawCode) {
-            const code = rawCode.trim().toUpperCase();
-            const guest = guestsList.find(g => g.code.toUpperCase() === code);
-
-            if (!guest) {
-                playBeep('error');
-                addScanHistory(code, 'Tidak Ditemukan', 'error', 'Kode tidak terdaftar');
-                showStatusAlert('error', 'TIDAK DITEMUKAN', `Kode "${code}" tidak ada di daftar RSVP.`);
-                return;
-            }
-
-            activeCheckinGuest = guest;
-            const checkedSet = new Set(guest.checkedInNames || []);
-
-            document.getElementById('checkin-modal-instansi').innerText = guest.instansi;
-            document.getElementById('checkin-modal-code').innerText = guest.code;
-            document.getElementById('checkin-modal-quota').innerText = `${guest.checkedInCount} / ${guest.quota} Orang`;
-
-            const header = document.getElementById('checkin-modal-header');
-            if (guest.checkedInCount >= guest.quota) {
-                header.className = 'p-5 text-white text-center bg-hibiscus-500';
-                document.getElementById('checkin-modal-badge').innerText = 'KUOTA SUDAH PENUH';
-                playBeep('warning');
-            } else {
-                header.className = 'p-5 text-white text-center bg-jungle-700';
-                document.getElementById('checkin-modal-badge').innerText = 'TIKET VALID';
-                playBeep('success');
-            }
-
-            const checklist = document.getElementById('checkin-names-checklist');
-            checklist.innerHTML = guest.names.map((name, idx) => {
-                const isChecked = checkedSet.has(name);
-                return `
-                    <label class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${isChecked ? 'bg-jungle-50 border-jungle-600/40' : 'bg-cream border-wood-100 hover:bg-wood-50'}">
-                        <input type="checkbox" class="checkin-name-cb w-4 h-4 accent-jungle-600" value="${escapeHtml(name)}" ${isChecked ? 'checked' : ''}>
-                        <span class="text-sm font-bold text-wood-900 flex-1">${idx + 1}. ${escapeHtml(name)}</span>
-                        ${isChecked ? '<span class="text-[10px] font-bold text-jungle-700">Hadir</span>' : ''}
-                    </label>
-                `;
-            }).join('');
-
-            const modal = document.getElementById('checkin-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        window.closeCheckinModal = function() {
-            const modal = document.getElementById('checkin-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            activeCheckinGuest = null;
-            scanLock = false;
-        };
-
-        window.confirmCheckin = async function() {
-            if (!activeCheckinGuest) return;
-            const cbs = document.querySelectorAll('.checkin-name-cb:checked');
-            const checkedInNames = Array.from(cbs).map(cb => cb.value);
-            const checkedInCount = checkedInNames.length;
-            const quota = activeCheckinGuest.quota;
-
-            let status = 'Belum Hadir';
-            let alertType = 'warning';
-            if (checkedInCount >= quota) {
-                status = 'Selesai';
-                alertType = 'success';
-            } else if (checkedInCount > 0) {
-                status = 'Sebagian';
-                alertType = 'warning';
-            }
-
-            try {
-                await updateGuestRecord(activeCheckinGuest.code, {
-                    checkedInNames,
-                    checkedInCount,
-                    status
-                });
-                const gCode = activeCheckinGuest.code;
-                const gInstansi = activeCheckinGuest.instansi;
-                closeCheckinModal();
-                playBeep(alertType);
-                addScanHistory(gCode, gInstansi, alertType, `${checkedInCount}/${quota} hadir (${status})`);
-                showStatusAlert(alertType, status === 'Selesai' ? 'BERHASIL MASUK' : 'STATUS DIPERBARUI', `${gInstansi}: ${checkedInCount} dari ${quota} orang hadir.`);
-            } catch (e) {
-                showToast('Gagal mengupdate check-in.', 'error');
-            }
-        };
-
-        function showStatusAlert(type, title, msg) {
-            const modal = document.getElementById('status-alert-modal');
-            const card = document.getElementById('status-alert-card');
-            const icon = document.getElementById('status-alert-icon');
-
-            if (type === 'success') {
-                card.className = 'w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-2 border-gold-500 text-white bg-jungle-700';
-                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
-            } else if (type === 'warning') {
-                card.className = 'w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-2 border-white text-wood-900 bg-gold-500';
-                icon.innerHTML = '<i class="fa-solid fa-info"></i>';
-            } else {
-                card.className = 'w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-2 border-white text-white bg-hibiscus-500';
-                icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-            }
-
-            document.getElementById('status-alert-title').innerText = title;
-            document.getElementById('status-alert-msg').innerText = msg;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        window.closeStatusAlert = function() {
-            const modal = document.getElementById('status-alert-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            scanLock = false;
-        };
-
-        function addScanHistory(code, instansi, type, info) {
-            const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            scanHistory.unshift({ code, instansi, type, info, time });
-            if (scanHistory.length > 30) scanHistory.pop();
-            const list = document.getElementById('scan-history-list');
-            list.innerHTML = scanHistory.map(h => {
-                const badge = h.type === 'success' ? 'bg-jungle-100 text-jungle-800' :
-                              h.type === 'warning' ? 'bg-gold-500/20 text-wood-900' :
-                              'bg-red-100 text-hibiscus-600';
-                return `
-                    <div class="p-3 rounded-xl bg-cream border border-wood-100 flex items-center justify-between gap-2 text-xs">
-                        <div class="min-w-0">
-                            <p class="font-extrabold text-wood-900 truncate">${escapeHtml(h.instansi)}</p>
-                            <p class="font-mono text-[11px] text-wood-600">${h.code} &bull; <span class="px-1.5 py-0.5 rounded font-bold ${badge}">${h.info}</span></p>
-                        </div>
-                        <span class="font-mono text-[10px] text-wood-600 shrink-0">${h.time}</span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ---- DATA TAMU, STATISTIK & EXPORT CSV ----
-        function updateDashboardStats() {
-            const totalInstansi = guestsList.length;
-            const totalTamu = guestsList.reduce((s, g) => s + (g.quota || 0), 0);
-            const totalMasuk = guestsList.reduce((s, g) => s + (g.checkedInCount || 0), 0);
-            document.getElementById('stat-instansi').innerText = totalInstansi;
-            document.getElementById('stat-tamu').innerText = totalTamu;
-            document.getElementById('stat-masuk').innerText = totalMasuk;
-            document.getElementById('stat-sisa').innerText = Math.max(0, totalTamu - totalMasuk);
-        }
-
-        window.renderGuestsTable = function() {
-            const q = (document.getElementById('filter-search')?.value || '').toLowerCase();
-            const statusFilter = document.getElementById('filter-status')?.value || 'ALL';
-            const tbody = document.getElementById('guests-table-body');
-            if (!tbody) return;
-
-            const filtered = guestsList.filter(g => {
-                const matchText = g.code.toLowerCase().includes(q) ||
-                                  g.instansi.toLowerCase().includes(q) ||
-                                  (g.names || []).some(n => n.toLowerCase().includes(q));
-                const matchStatus = statusFilter === 'ALL' || g.status === statusFilter;
-                return matchText && matchStatus;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-wood-600 text-sm">Belum ada data tamu yang cocok.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(g => {
-                const checkedSet = new Set(g.checkedInNames || []);
-                const namesHtml = (g.names || []).map(n =>
-                    checkedSet.has(n)
-                        ? `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded bg-jungle-50 text-jungle-800 text-[11px] font-bold border border-jungle-100">✓ ${escapeHtml(n)}</span>`
-                        : `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded bg-cream text-wood-700 text-[11px] border border-wood-100">${escapeHtml(n)}</span>`
-                ).join('');
-
-                let sBadge = 'bg-wood-100 text-wood-800';
-                if (g.status === 'Selesai') sBadge = 'bg-jungle-100 text-jungle-800';
-                else if (g.status === 'Sebagian') sBadge = 'bg-gold-500/25 text-wood-900';
-
-                return `
-                    <tr class="hover:bg-cream transition-colors">
-                        <td class="px-4 py-3 font-mono font-bold text-xs text-jungle-800">${g.code}</td>
-                        <td class="px-4 py-3 font-bold text-wood-900">${escapeHtml(g.instansi)}</td>
-                        <td class="px-4 py-3 whitespace-normal min-w-[180px]">${namesHtml}</td>
-                        <td class="px-4 py-3 text-center font-mono font-bold text-xs">${g.checkedInCount}/${g.quota}</td>
-                        <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${sBadge}">${g.status}</span></td>
-                        <td class="px-4 py-3 text-right space-x-1">
-                            <button onclick="openViewQR('${g.code}')" title="Lihat QR" class="p-2 rounded-lg bg-wood-50 hover:bg-jungle-600 text-wood-800 hover:text-white transition-colors"><i class="fa-solid fa-qrcode"></i></button>
-                            <button onclick="resetGuestCheckin('${g.code}')" title="Reset Check-in" class="p-2 rounded-lg bg-wood-50 hover:bg-gold-500 text-wood-800 transition-colors"><i class="fa-solid fa-rotate-left"></i></button>
-                            <button onclick="removeGuest('${g.code}')" title="Hapus" class="p-2 rounded-lg bg-red-50 hover:bg-hibiscus-500 text-hibiscus-600 hover:text-white transition-colors"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        };
-
-        window.openViewQR = function(code) {
-            const g = guestsList.find(x => x.code === code);
-            if (!g) return;
-            activeViewGuest = g;
-            document.getElementById('qr-view-instansi').innerText = g.instansi;
-            document.getElementById('qr-view-code').innerText = g.code;
-            const c = document.getElementById('qr-view-canvas');
-            c.innerHTML = '';
-            new QRCode(c, { text: g.code, width: 170, height: 170, colorDark: '#3E2723', colorLight: '#FFFFFF' });
-            const m = document.getElementById('qr-view-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        };
-
-        window.resetGuestCheckin = async function(code) {
-            await updateGuestRecord(code, { checkedInCount: 0, checkedInNames: [], status: 'Belum Hadir' });
-            showToast(`Check-in ${code} di-reset.`, 'info');
-        };
-
-        window.removeGuest = async function(code) {
-            await deleteGuestRecord(code);
-            showToast(`Data ${code} dihapus.`, 'info');
-        };
-
-        window.handlePanitiaManualCreate = async function(e) {
-            e.preventDefault();
-            const code = document.getElementById('manual-code').value.trim().toUpperCase();
-            const instansi = document.getElementById('manual-instansi').value.trim();
-            const names = document.getElementById('manual-names').value.split(',').map(s => s.trim()).filter(Boolean);
-
-            if (!code || !instansi || names.length === 0) return;
-            if (guestsList.some(g => g.code.toUpperCase() === code)) {
-                showToast('Kode QR sudah digunakan!', 'error');
-                return;
-            }
-
-            const guest = {
-                code, instansi, names,
-                quota: names.length,
-                checkedInCount: 0,
-                checkedInNames: [],
-                status: 'Belum Hadir',
-                createdAt: Date.now()
-            };
-            await saveGuestRecord(guest);
-            e.target.reset();
-            showToast(`QR VIP ${code} berhasil dibuat & disinkronkan!`, 'success');
-            openViewQR(code);
-        };
-
-        window.exportGuestsCSV = function() {
-            const headers = ['Kode', 'Instansi', 'Daftar Nama', 'Kuota', 'Sudah Hadir', 'Status'];
-            const rows = guestsList.map(g => [
-                `"${g.code}"`,
-                `"${(g.instansi || '').replace(/"/g, '""')}"`,
-                `"${(g.names || []).join('; ').replace(/"/g, '""')}"`,
-                g.quota,
-                g.checkedInCount,
-                `"${g.status}"`
-            ]);
-            const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-            const a = document.createElement('a');
-            a.href = encodeURI(csv);
-            a.download = 'Rekap_RSVP_KUALISM13.csv';
-            a.click();
-            showToast('File CSV berhasil diekspor.', 'success');
-        };
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
-
-        function showToast(msg, type = 'info') {
-            const c = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const bg = type === 'success' ? 'bg-jungle-800 text-white' :
-                       type === 'error' ? 'bg-hibiscus-500 text-white' :
-                       'bg-wood-900 text-gold-400';
-            el.className = `px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold ${bg} transition-all`;
-            el.innerText = msg;
-            c.appendChild(el);
-            setTimeout(() => el.remove(), 3000);
-        }
-
-        // ---- Start ----
-        applyRoute();
-        initFirebase();
-    </script>
+        const camSelect = document.getElementById('camera-select');
+        camSelect.innerHTML = devices.map(d => `<option value="${d.id}">${d.label || 'Kamera'}</option>`).join('');
+        camSelect.classList.remove('hidden');
+
+        // Pilih kamera belakang jika tersedia
+        const backCam = devices.find(d => /back|rear|environment/i.test(d.label)) || devices[devices.length - 1];
+        camSelect.value = backCam.id;
+
+        await html5QrCode.start(
+          backCam.id,
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          onScanSuccess,
+          () => {}
+        );
+        isScanning = true;
+        document.getElementById('btn-start-scan').classList.add('hidden');
+        document.getElementById('btn-stop-scan').classList.remove('hidden');
+      } catch (err) {
+        alert('Gagal mengakses kamera: ' + err.message);
+      }
+    }
+
+    async function stopScanner() {
+      if (html5QrCode && isScanning) {
+        try {
+          await html5QrCode.stop();
+        } catch (_) {}
+      }
+      isScanning = false;
+      document.getElementById('btn-start-scan').classList.remove('hidden');
+      document.getElementById('btn-stop-scan').classList.add('hidden');
+    }
+
+    function onScanSuccess(decodedText) {
+      const code = decodedText.trim().toUpperCase();
+      const now = Date.now();
+      if (code === lastScanCode && now - lastScanTime < 2500) return;
+      lastScanCode = code;
+      lastScanTime = now;
+      playBeep(true);
+      lookupGuestByCode(code);
+    }
+
+    function handleManualCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('manual-code-input');
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+      lookupGuestByCode(code);
+      input.value = '';
+    }
+
+    function lookupGuestByCode(code) {
+      const box = document.getElementById('scan-result-box');
+      const guestDoc = allGuests.find(g => g.code.toUpperCase() === code);
+
+      if (!guestDoc) {
+        playBeep(false);
+        addLog(`❌ Kode tidak ditemukan: ${code}`);
+        box.innerHTML = `
+          <div class="text-center p-4 bg-red-50 border-2 border-red-200 rounded-xl animate-pop">
+            <div class="text-3xl mb-1">❌</div>
+            <h4 class="font-bold text-red-700 text-lg">QR Tidak Dikenali</h4>
+            <p class="text-xs text-red-600 mt-1">Kode <strong>${escapeHtml(code)}</strong> tidak ada di database.</p>
+          </div>`;
+        return;
+      }
+
+      const checkedCount = (guestDoc.guests || []).filter(g => g.checkedIn).length;
+      const totalCount = (guestDoc.guests || []).length;
+      const allDone = checkedCount === totalCount && totalCount > 0;
+
+      const listHtml = (guestDoc.guests || []).map((g, idx) => `
+        <label class="flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition ${g.checkedIn ? 'bg-emerald-50 border-emerald-200' : 'bg-wood-50 border-wood-200 hover:bg-wood-100'}">
+          <div class="flex items-center gap-2.5">
+            <input type="checkbox" ${g.checkedIn ? 'checked' : ''} onchange="toggleGuestCheckIn('${guestDoc.id}', ${idx}, this.checked)" class="w-4 h-4 accent-jungle-600 rounded" />
+            <span class="text-sm font-semibold ${g.checkedIn ? 'text-emerald-800 line-through' : 'text-wood-800'}">${escapeHtml(g.name)}</span>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${g.checkedIn ? 'bg-emerald-200 text-emerald-800' : 'bg-amber-200 text-amber-800'}">
+            ${g.checkedIn ? 'Hadir' : 'Belum'}
+          </span>
+        </label>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="space-y-3 animate-pop">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-wood-100">
+            <div>
+              <span class="font-mono text-xs font-bold bg-gold-300 text-wood-800 px-2 py-0.5 rounded">${escapeHtml(guestDoc.code)}</span>
+              <h4 class="font-display font-bold text-lg text-wood-800 mt-1">${escapeHtml(guestDoc.instansi)}</h4>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap ${allDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+              ${checkedCount}/${totalCount} Hadir
+            </span>
+          </div>
+          <div class="space-y-2 max-h-56 overflow-y-auto pr-1">${listHtml}</div>
+          ${!allDone ? `<button onclick="checkInAll('${guestDoc.id}')" class="w-full py-2.5 bg-jungle-600 hover:bg-jungle-700 text-white font-bold rounded-xl text-sm transition">Check-in Semua (${totalCount} Orang)</button>` : `<div class="text-center text-xs font-bold text-emerald-700 bg-emerald-50 py-2 rounded-xl">✅ Seluruh tamu pada QR ini sudah check-in</div>`}
+        </div>
+      `;
+    }
+
+    async function toggleGuestCheckIn(docId, idx, checked) {
+      const guestDoc = allGuests.find(g => g.id === docId);
+      if (!guestDoc) return;
+      const updatedGuests = [...guestDoc.guests];
+      updatedGuests[idx] = {
+        ...updatedGuests[idx],
+        checkedIn: checked,
+        checkedInAt: checked ? new Date().toISOString() : null
+      };
+      await db.collection(COLLECTION).doc(docId).update({ guests: updatedGuests });
+      addLog(`${checked ? '✅ Check-in' : '↩️ Batal'}: ${updatedGuests[idx].name} (${guestDoc.instansi})`);
+      setTimeout(() => lookupGuestByCode(guestDoc.code), 200);
+    }
+
+    async function checkInAll(docId) {
+      const guestDoc = allGuests.find(g => g.id === docId);
+      if (!guestDoc) return;
+      const now = new Date().toISOString();
+      const updatedGuests = guestDoc.guests.map(g => ({ ...g, checkedIn: true, checkedInAt: g.checkedInAt || now }));
+      await db.collection(COLLECTION).doc(docId).update({ guests: updatedGuests });
+      addLog(`✅ Check-in Semua: ${guestDoc.instansi} (${updatedGuests.length} orang)`);
+      setTimeout(() => lookupGuestByCode(guestDoc.code), 200);
+    }
+
+    function addLog(msg) {
+      const ul = document.getElementById('recent-logs');
+      if (ul.querySelector('.italic')) ul.innerHTML = '';
+      const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const li = document.createElement('li');
+      li.className = 'bg-wood-50 px-3 py-1.5 rounded-lg border border-wood-100 flex justify-between gap-2';
+      li.innerHTML = `<span>${escapeHtml(msg)}</span><span class="text-wood-400 font-mono whitespace-nowrap">${time}</span>`;
+      ul.prepend(li);
+    }
+
+    // Beep sound
+    function playBeep(success) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = success ? 'sine' : 'square';
+        osc.frequency.value = success ? 880 : 280;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, success ? 140 : 260);
+      } catch (_) {}
+    }
+
+    // 7. DATA TAMU TABLE & ACTIONS
+    function renderDataTable() {
+      let totalGuests = 0;
+      let totalChecked = 0;
+      allGuests.forEach(doc => {
+        const list = doc.guests || [];
+        totalGuests += list.length;
+        totalChecked += list.filter(g => g.checkedIn).length;
+      });
+      document.getElementById('stat-instansi').textContent = allGuests.length;
+      document.getElementById('stat-total-guests').textContent = totalGuests;
+      document.getElementById('stat-checked-in').textContent = totalChecked;
+      document.getElementById('stat-remaining').textContent = totalGuests - totalChecked;
+
+      const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const filter = document.getElementById('filter-status')?.value || 'all';
+
+      const filtered = allGuests.filter(doc => {
+        const list = doc.guests || [];
+        const checked = list.filter(g => g.checkedIn).length;
+        const matchQuery = !query ||
+          doc.code.toLowerCase().includes(query) ||
+          doc.instansi.toLowerCase().includes(query) ||
+          list.some(g => g.name.toLowerCase().includes(query));
+
+        let matchFilter = true;
+        if (filter === 'pending') matchFilter = checked === 0;
+        else if (filter === 'partial') matchFilter = checked > 0 && checked < list.length;
+        else if (filter === 'done') matchFilter = list.length > 0 && checked === list.length;
+
+        return matchQuery && matchFilter;
+      });
+
+      const tbody = document.getElementById('data-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-wood-400">Tidak ada data yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(doc => {
+        const list = doc.guests || [];
+        const checked = list.filter(g => g.checkedIn).length;
+        const badgeClass = checked === list.length && list.length > 0
+          ? 'bg-emerald-100 text-emerald-700'
+          : checked > 0 ? 'bg-amber-100 text-amber-700' : 'bg-wood-100 text-wood-600';
+
+        return `
+          <tr class="hover:bg-wood-50/60 transition">
+            <td class="px-4 py-3 font-mono font-bold text-wood-800 whitespace-nowrap">${escapeHtml(doc.code)}</td>
+            <td class="px-4 py-3 font-semibold text-wood-800">${escapeHtml(doc.instansi)}</td>
+            <td class="px-4 py-3 text-xs text-wood-600">
+              ${list.map(g => `<span class="${g.checkedIn ? 'text-emerald-700 font-semibold' : ''}">${escapeHtml(g.name)}${g.checkedIn ? ' ✓' : ''}</span>`).join(', ')}
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeClass}">${checked}/${list.length} Hadir</span>
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+              <button onclick="openQrModal('${doc.id}')" class="px-2.5 py-1 text-xs font-bold bg-gold-300/70 hover:bg-gold-400 text-wood-800 rounded-lg">QR</button>
+              <button onclick="deleteGuestDoc('${doc.id}')" class="px-2.5 py-1 text-xs font-bold bg-red-50 hover:bg-red-100 text-hibiscus-600 rounded-lg">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openQrModal(docId) {
+      const doc = allGuests.find(g => g.id === docId);
+      if (!doc) return;
+      modalTicket = doc;
+      document.getElementById('modal-instansi').textContent = doc.instansi;
+      document.getElementById('modal-code').textContent = doc.code;
+      const qrEl = document.getElementById('modal-qrcode');
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, { text: doc.code, width: 180, height: 180, colorDark: '#1b4421', colorLight: '#ffffff' });
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    async function deleteGuestDoc(docId) {
+      if (!confirm('Hapus data tamu ini secara permanen dari Firebase?')) return;
+      await db.collection(COLLECTION).doc(docId).delete();
+    }
+
+    async function handleManualCreate(e) {
+      e.preventDefault();
+      let code = document.getElementById('create-code').value.trim().toUpperCase();
+      if (!code) code = generateUniqueCode();
+      const instansi = document.getElementById('create-instansi').value.trim();
+      const rawNames = document.getElementById('create-names').value;
+      const names = rawNames.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      if (!instansi || names.length === 0) return;
+
+      const guests = names.map(name => ({ name, checkedIn: false, checkedInAt: null }));
+      await db.collection(COLLECTION).doc(code).set({
+        code, instansi, guests, createdAt: firebase.firestore.FieldValue.serverTimestamp(), source: 'manual'
+      });
+      e.target.reset();
+      alert(`QR Undangan ${code} berhasil dibuat!`);
+      switchPanitiaTab('data');
+    }
+
+    function exportCSV() {
+      let csv = 'Kode QR,Instansi,Nama Tamu,Status Hadir\n';
+      allGuests.forEach(doc => {
+        (doc.guests || []).forEach(g => {
+          csv += `"${doc.code}","${doc.instansi.replace(/"/g, '""')}","${g.name.replace(/"/g, '""')}","${g.checkedIn ? 'Hadir' : 'Belum'}"\n`;
+        });
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Data_RSVP_KUALISM13.csv';
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    // Init hash route
+    if (window.location.hash === '#panitia') {
+      switchView('panitia');
+    } else {
+      switchView('rsvp');
+    }
+  </script>
 </body>
 </html>
