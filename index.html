@@ -617,10 +617,16 @@
                     loadLocalFallback();
                     return;
                 }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
+                // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+                const firebaseConfig = {
+                  apiKey: "AIzaSyA7jc-bGuYfvEWH7-qIRDo0qpkl4QvMWbU",
+                  authDomain: "kualism-13.firebaseapp.com",
+                  projectId: "kualism-13",
+                  storageBucket: "kualism-13.firebasestorage.app",
+                  messagingSenderId: "481047032882",
+                  appId: "1:481047032882:web:46b525314fdce8d45e782b",
+                  measurementId: "G-NG6WQ15ZJ8"
+                };
 
                 // Wajib Auth dulu sebelum query (RULE 3)
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
